@@ -1,16 +1,21 @@
 # vopt — the Nix store optimiser, in Voltaic.
 #
-# Standalone crate (own Cargo.lock, empty [workspace]) so buildRustPackage vendors
-# it on its own and it never contends with rust/Cargo.toml's members or lockfile.
-[workspace]
 
 [package]
-name = "vopt"
+name = "id_vopt"
 version = "0.1.0"
 edition = "2024"
 authors = ["Industrial"]
 description = "Nix store optimiser: incremental hard-link deduplication into /nix/store/.links"
 license = "MIT"
+repository = "https://github.com/Industrial/id_vopt"
+homepage = "https://github.com/Industrial/id_vopt"
+readme = "README.md"
+keywords = ["nix", "store", "optimise", "hardlink", "voltaic"]
+categories = ["command-line-utilities"]
+# The crate is the Rust and Voltaic sources; the Nix and devenv files are for
+# the repository, not for crates.io.
+include = ["src/**", "build.rs", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "CHANGELOG.md"]
 publish = false
 build = "build.rs"
 
@@ -18,7 +23,7 @@ build = "build.rs"
 # Effects, typed errors, parallel phases and the run edge. Fleet-wide pin.
 id_effect = "=0.13.0"
 # Store paths and the NAR hash, shared by the Voltaic store tools (rust/tools/nix-store-core).
-nix-store-core = { path = "../nix-store-core" }
+nix-store-core = { package = "id_vstore", version = "=0.1.0" }
 rusqlite = { version = "0.37", features = ["bundled"] }
 # Safe unshare / mount / statvfs for the private, writable store mount.
 nix = { version = "0.30", default-features = false, features = [
