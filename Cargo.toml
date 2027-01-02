@@ -23,7 +23,7 @@ build = "build.rs"
 id_effect = "=0.15.0"
 # Store paths and the NAR hash, shared by the Voltaic store tools (rust/tools/nix-store-core).
 nix-store-core = { package = "id_vstore", version = "=0.3.1" }
-rusqlite = { version = "0.37", features = ["bundled"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
 # Safe unshare / mount / statvfs for the private, writable store mount.
 nix = { version = "0.30", default-features = false, features = [
   "sched",

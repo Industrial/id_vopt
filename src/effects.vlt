@@ -1,7 +1,7 @@
 -- vopt's effect edge: each step that touches the machine runs as an
 -- id_effect `Effect` with one typed error, and `cli.vlt` composes them.
 
-import id_effect::{Cause, Effect, fail, succeed, suspend}
+import id_effect::{Cause, Effect, from_result, suspend}
 
 -- What can stop an optimisation run, by where it happened.
 pub data OptError
@@ -12,15 +12,9 @@ pub data OptError
   | State String "state file: {0}"
   | Usage String "{0}"
 
--- A Result as an effect, its error typed by `kind`.
-pub lift : given <A: Send + 'static, K: FnOnce(String) -> OptError> Result A String -> K -> Effect A OptError
-lift r kind =
-  | r is Ok a  = succeed a
-  | r is Err e = fail $ kind e
-
 -- A fallible step, deferred until the effect runs.
 pub step : given <A: Send + 'static, F: FnOnce() -> Result<A, String> + Send + 'static, K: FnOnce(String) -> OptError + Send + 'static> F -> K -> Effect A OptError
-step f kind = suspend $ move \-> lift (f ()) kind
+step f kind = suspend $ move \-> from_result ((f ()).map_err kind)
 
 -- Run a program to its exit code: a typed failure is 1, a defect 2.
 pub exit_code : Effect i32 OptError -> i32
