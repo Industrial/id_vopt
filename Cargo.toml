@@ -22,7 +22,7 @@ build = "build.rs"
 # Effects, typed errors, parallel phases and the run edge. Fleet-wide pin.
 id_effect = "=0.15.0"
 # Store paths and the NAR hash, shared by the Voltaic store tools (rust/tools/nix-store-core).
-nix-store-core = { package = "id_vstore", version = "=0.3.1" }
+nix-store-core = { package = "id_vstore", version = "=0.3.2" }
 rusqlite = { version = "0.41", features = ["bundled"] }
 # Safe unshare / mount / statvfs for the private, writable store mount.
 nix = { version = "0.30", default-features = false, features = [
@@ -34,8 +34,8 @@ nix = { version = "0.30", default-features = false, features = [
 # Voltaic as a library: build.rs compiles src/*.vlt into OUT_DIR. Exact pin —
 # the surface still moves between minors.
 [build-dependencies]
-voltaic-driver = "=3.1.0"
-voltaic-diag = "=3.1.0"
+voltaic-driver = "=3.2.0"
+voltaic-diag = "=3.2.0"
 
 [lib]
 name = "vopt"
